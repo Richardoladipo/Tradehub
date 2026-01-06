@@ -1,7 +1,7 @@
 import Image from 'next/image';
-import Navbar from '../../../components/navbar';
-import Sidenav from '../../../components/sidenav';
-import Upbar from '../../../components/upbar';
+import Navbar from '../../../../components/navbar';
+import Sidenav from '../../../../components/sidenav';
+import Upbar from '../../../../components/upbar';
 
 
 export default function Find() {

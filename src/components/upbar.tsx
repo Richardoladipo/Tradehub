@@ -1,14 +1,15 @@
 'use client'
-import { useState } from 'react'
+import { usePathname } from 'next/navigation'
+import Link from 'next/link'
 
 export default function Upbar() {
-  const [activeTab, setActiveTab] = useState('find')
+  const pathname = usePathname()
 
   const tabs = [
-    { id: 'find', label: 'FIND' },
-    { id: 'swap', label: 'SWAP' },
-    { id: 'lend', label: 'LEND' },
-    { id: 'auction', label: 'AUCTION' },
+    { id: 'find', label: 'FIND', path: '/Find' },
+    { id: 'swap', label: 'SWAP', path: '/Swap' },
+    { id: 'lend', label: 'LEND', path: '/Lend' },
+    { id: 'auction', label: 'AUCTION', path: '/Auction' },
   ]
 
   return (
@@ -17,19 +18,18 @@ export default function Upbar() {
         <div className="flex items-stretch w-full">
           <div className="flex w-full">
             {tabs.map((tab) => (
-              <button
+              <Link
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                aria-label={tab.label}
+                href={tab.path}
                 className={`flex-1 flex items-center justify-center h-full text-sm md:text-base font-semibold text-white transition-all
                   ${
-                    activeTab === tab.id
+                    pathname === tab.path
                       ? 'bg-blue-800 border-b-4 border-amber-400'
                       : 'bg-transparent border-b-4 border-transparent hover:bg-blue-800'
                   }`}
               >
                 {tab.label}
-              </button>
+              </Link>
             ))}
           </div>
         </div>
